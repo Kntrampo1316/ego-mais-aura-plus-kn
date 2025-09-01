@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png"
+        type="image/png">
+    <title>Ranking de Participantes</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 Ranking de Participantes</h1>
+            <p>Clique nos botões para alterar a pontuação e ver o ranking atualizar em tempo real!</p>
+        </header>
+
+        <div class="add-person-section">
+            <h3>Adicionar Nova Pessoa</h3>
+            <div class="add-form">
+                <input type="text" id="newPersonName" placeholder="Nome da pessoa" maxlength="50">
+                <div class="photo-upload-container">
+                    <input type="file" id="newPersonPhoto" accept="image/*" style="display: none;">
+                    <button type="button" class="photo-upload-btn" onclick="document.getElementById('newPersonPhoto').click()">
+                        📷 Escolher Foto
+                    </button>
+                    <div class="photo-preview" id="photoPreview" style="display: none;">
+                        <img id="previewImage" src="" alt="Preview">
+                        <button type="button" class="remove-photo-btn" onclick="removePhotoPreview()">✕</button>
+                    </div>
+                </div>
+                <input type="number" id="newPersonScore" placeholder="Pontuação inicial" value="0">
+                <button onclick="addNewPerson()">Adicionar ao Ranking</button>
+            </div>
+        </div>
+
+        <div class="ranking-container" id="rankingContainer">
+            <!-- Cards will be dynamically generated here -->
+        </div>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+</body>
+
+</html>
